@@ -25,7 +25,6 @@ async function load() {
     release = await response.json()
     document.querySelector('#version').textContent =
       'v' + release.version + '  ·  ' + (release.bytes / 1000000).toFixed(1) + ' MB'
-    document.querySelector('#digest').textContent = release.sha256
     button.disabled = false
   } catch {
     document.querySelector('#version').textContent = '버전 확인 실패'
