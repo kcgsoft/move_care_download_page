@@ -36,4 +36,6 @@ try{
   writeFileSync(file,data)
   writeFileSync(manifest,JSON.stringify(meta))
   console.log(run('gh',['release','create','v'+version+'-'+build,'--repo',repo,'--target','main','--title','쉼터 매니저 '+version+' ('+build+')','--notes','Android 설치 페이지 https://kcgsoft.github.io/move_care_download_page/',file,manifest]))
+  run('gh',['workflow','run','pages.yml','--repo',repo,'--ref','main'])
+  console.log('배포 진행 상황 https://github.com/kcgsoft/move_care_download_page/actions')
 }finally{rmSync(dir,{recursive:true,force:true})}

@@ -1,7 +1,5 @@
 name: Manager download page
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 permissions:
   contents: read
