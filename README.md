@@ -14,6 +14,8 @@ Node.js 20 이상, GitHub CLI, Android SDK 빌드 도구가 필요합니다. `gh
 node publish.mjs "/path/to/manager.apk" "/path/to/password.txt"
 ```
 
+네 자리 숫자로 배포할 때만 명령 끝에 `--allow-short-pin`을 추가하세요. 비밀번호는 파일에서 읽습니다.
+
 스크립트는 패키지명, 서명 인증서, 디버그 여부와 빌드 번호를 검사합니다. 로컬에서 AES-256-GCM으로 암호화한 파일과 버전 정보를 GitHub Releases에 올린 뒤 main에서 배포를 시작합니다. 원본 APK와 비밀번호 파일은 공개 저장소에 올리지 마세요.
 
 4. [Actions](https://github.com/kcgsoft/move_care_download_page/actions/workflows/pages.yml)에서 성공을 확인하고 설치 페이지에서 버전과 실제 다운로드를 확인하세요. 업로드 후 배포만 실패했다면 같은 화면에서 **Run workflow → main**으로 다시 실행하세요.

@@ -3,7 +3,7 @@ import {createCipheriv,createHash,pbkdf2Sync,randomBytes} from 'node:crypto'
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-const [apk,passFile] = process.argv.slice(2)
+const [apk,passFile,option] = process.argv.slice(2)
 if (!apk || !passFile) throw Error('node publish.mjs <signed.apk> <password-file>')
 const tools = process.env.ANDROID_BUILD_TOOLS || join(process.env.ANDROID_HOME,'build-tools','36.0.0')
 const run = (cmd,args) => execFileSync(cmd,args,{encoding:'utf8',maxBuffer:8*1024*1024})
@@ -17,7 +17,9 @@ const repo='kcgsoft/move_care_download_page'
 const previous=JSON.parse(run('gh',['api','repos/'+repo+'/releases','--jq','[.[] | select(.draft==false and .prerelease==false) | .tag_name]']))
 if(previous.some(tag=>Number(tag.split('-').at(-1))>=Number(build))) throw Error('빌드 번호를 올려 주세요.')
 const password=readFileSync(passFile,'utf8').trim()
-if(password.length<12) throw Error('12자 이상의 배포 전용 비밀번호가 필요합니다.')
+const shortPin = option === '--allow-short-pin' && /^\d{4}$/.test(password)
+if(password.length<12 && !shortPin) throw Error('12자 이상의 배포 전용 비밀번호가 필요합니다.')
+if(shortPin) console.warn('네 자리 PIN은 공개 파일에서 쉽게 추측할 수 있습니다.')
 const raw=readFileSync(apk)
 const salt=randomBytes(16),key=randomBytes(32)
 const b64=data=>data.toString('base64')
