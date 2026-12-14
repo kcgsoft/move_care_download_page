@@ -1,0 +1,9 @@
+*.apk
+*.aab
+*.txt
+*.bin
+*.jks
+*.keystore
+.env*
+site/release.json
+.DS_Store
